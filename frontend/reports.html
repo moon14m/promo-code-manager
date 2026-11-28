@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Promo Code Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">Promo Code Manager <span>Reporting Service</span></div>
+    <nav id="main-nav"></nav>
+</header>
+<main class="page">
+    <section class="panel">
+        <form id="range-form" class="inline-form">
+            <label for="range-from">From</label>
+            <input id="range-from" type="date" required>
+            <label for="range-to">To</label>
+            <input id="range-to" type="date" required>
+            <button type="submit" class="small">Apply</button>
+        </form>
+        <p id="range-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Budget alerts</h2>
+            <button type="button" id="refresh-alerts" class="small">Check for new alerts</button>
+        </div>
+        <p class="muted">Each redemption is sent to an SQS queue. Checking reads the queue, re-calculates the budget of those campaigns and raises an SNS alert the first time a campaign passes 80% or 100% of its budget.</p>
+        <p id="alert-message" class="message" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Campaign</th><th>Threshold</th><th>Used</th><th>Spent / budget</th><th>Raised</th><th>SNS</th><th>Status</th><th></th></tr></thead>
+                <tbody id="alert-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Budget usage and forecast</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Campaign</th><th>Status</th><th>Budget used</th><th>Spent</th><th>Remaining</th><th>Redemptions</th><th>Per day</th><th>Runs out on</th></tr></thead>
+                <tbody id="budget-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Rejection analysis</h2>
+        <div class="stats">
+            <div class="stat"><span id="stat-attempts">-</span>checks</div>
+            <div class="stat"><span id="stat-rejected">-</span>refused</div>
+            <div class="stat"><span id="stat-rate">-</span>refusal rate</div>
+        </div>
+        <h3>Suspicious activity</h3>
+        <ul id="flag-list" class="flags"></ul>
+        <div class="two-columns">
+            <div>
+                <h3>Why codes were refused</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Reason</th><th>Count</th></tr></thead>
+                        <tbody id="reason-rows"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <h3>Per code</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Code</th><th>Checks</th><th>Refused</th><th>Rate</th><th>Main reason</th></tr></thead>
+                        <tbody id="code-reject-rows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>CSV exports</h2>
+        <form id="export-form" class="inline-form">
+            <label for="export-type">Report</label>
+            <select id="export-type">
+                <option value="budget-summary">Budget summary (all campaigns)</option>
+                <option value="rejections">Rejection analysis (date range)</option>
+                <option value="redemptions">Redemptions (date range)</option>
+            </select>
+            <button type="submit" class="small">Create CSV</button>
+        </form>
+        <p id="export-message" class="message" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Report</th><th>Range</th><th>Rows</th><th>Stored in</th><th>Created</th><th></th></tr></thead>
+                <tbody id="export-rows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/reports.js" defer></script>
+</body>
+</html>
