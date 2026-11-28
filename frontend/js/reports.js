@@ -18,7 +18,7 @@ const REASON_TEXT = {
 };
 
 function rangeQuery() {
-  return `from=${fromInput.value}&to=${toInput.value}`;
+  return `from=${encodeURIComponent(fromInput.value)}&to=${encodeURIComponent(toInput.value)}`;
 }
 
 function percentCell(value) {
