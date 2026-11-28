@@ -1,0 +1,627 @@
+{
+  "api": "http://7308bca655.execute-api.localhost.floci.io:4566",
+  "ranAt": "2026-11-28T12:36:05.555Z",
+  "results": [
+    {
+      "id": "A-01",
+      "service": "auth",
+      "scenario": "Health check",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-02",
+      "service": "auth",
+      "scenario": "Login as admin",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-03",
+      "service": "auth",
+      "scenario": "Login as cashier",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-04",
+      "service": "auth",
+      "scenario": "Login as analyst",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-05",
+      "service": "auth",
+      "scenario": "Wrong password",
+      "expected": 401,
+      "actual": 401,
+      "detail": "INVALID_CREDENTIALS",
+      "result": "PASS"
+    },
+    {
+      "id": "A-06",
+      "service": "auth",
+      "scenario": "Login with missing fields",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "A-07",
+      "service": "auth",
+      "scenario": "No token",
+      "expected": 401,
+      "actual": 401,
+      "detail": "UNAUTHORIZED",
+      "result": "PASS"
+    },
+    {
+      "id": "A-08",
+      "service": "auth",
+      "scenario": "Tampered token",
+      "expected": 401,
+      "actual": 401,
+      "detail": "SESSION_EXPIRED",
+      "result": "PASS"
+    },
+    {
+      "id": "A-09",
+      "service": "auth",
+      "scenario": "Who am I",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-10",
+      "service": "auth",
+      "scenario": "Admin creates a staff account",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-11",
+      "service": "auth",
+      "scenario": "Duplicate username",
+      "expected": 409,
+      "actual": 409,
+      "detail": "USERNAME_TAKEN",
+      "result": "PASS"
+    },
+    {
+      "id": "A-12",
+      "service": "auth",
+      "scenario": "Cashier cannot create accounts",
+      "expected": 403,
+      "actual": 403,
+      "detail": "FORBIDDEN",
+      "result": "PASS"
+    },
+    {
+      "id": "C-01",
+      "service": "campaign-code",
+      "scenario": "Create campaign",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-02",
+      "service": "campaign-code",
+      "scenario": "Create campaign, end before start",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "C-03",
+      "service": "campaign-code",
+      "scenario": "Create campaign, missing name",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "C-04",
+      "service": "campaign-code",
+      "scenario": "Create campaign, wrong Content-Type",
+      "expected": 415,
+      "actual": 415,
+      "detail": "UNSUPPORTED_MEDIA_TYPE",
+      "result": "PASS"
+    },
+    {
+      "id": "C-05",
+      "service": "campaign-code",
+      "scenario": "Cashier cannot create campaign",
+      "expected": 403,
+      "actual": 403,
+      "detail": "FORBIDDEN",
+      "result": "PASS"
+    },
+    {
+      "id": "C-06",
+      "service": "campaign-code",
+      "scenario": "List and search campaigns",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-07",
+      "service": "campaign-code",
+      "scenario": "Update campaign (PUT)",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-08",
+      "service": "campaign-code",
+      "scenario": "Update unknown campaign",
+      "expected": 404,
+      "actual": 404,
+      "detail": "CAMPAIGN_NOT_FOUND",
+      "result": "PASS"
+    },
+    {
+      "id": "C-09",
+      "service": "campaign-code",
+      "scenario": "Create percentage code",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-10",
+      "service": "campaign-code",
+      "scenario": "Duplicate code",
+      "expected": 409,
+      "actual": 409,
+      "detail": "DUPLICATE_CODE",
+      "result": "PASS"
+    },
+    {
+      "id": "C-11",
+      "service": "campaign-code",
+      "scenario": "Percentage over 100",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "C-12",
+      "service": "campaign-code",
+      "scenario": "Code dates outside campaign",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "C-13",
+      "service": "campaign-code",
+      "scenario": "Code for unknown campaign",
+      "expected": 404,
+      "actual": 404,
+      "detail": "CAMPAIGN_NOT_FOUND",
+      "result": "PASS"
+    },
+    {
+      "id": "C-14",
+      "service": "campaign-code",
+      "scenario": "Bulk-generate 5 fixed codes",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-15",
+      "service": "campaign-code",
+      "scenario": "Bulk count above the limit in Secrets Manager",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "C-16",
+      "service": "campaign-code",
+      "scenario": "Search codes by campaign and status",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-17",
+      "service": "campaign-code",
+      "scenario": "Create a code that expired yesterday",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-18",
+      "service": "campaign-code",
+      "scenario": "Create then disable a code (PATCH)",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "C-19",
+      "service": "campaign-code",
+      "scenario": "Delete an unused code",
+      "expected": 204,
+      "actual": 204,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-01",
+      "service": "validation",
+      "scenario": "Validate a good code (20% of 500)",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-02",
+      "service": "validation",
+      "scenario": "Unknown code",
+      "expected": 404,
+      "actual": 404,
+      "detail": "CODE_NOT_FOUND",
+      "result": "PASS"
+    },
+    {
+      "id": "V-03",
+      "service": "validation",
+      "scenario": "Expired code",
+      "expected": 422,
+      "actual": 422,
+      "detail": "EXPIRED",
+      "result": "PASS"
+    },
+    {
+      "id": "V-04",
+      "service": "validation",
+      "scenario": "Disabled code",
+      "expected": 422,
+      "actual": 422,
+      "detail": "CODE_DISABLED",
+      "result": "PASS"
+    },
+    {
+      "id": "V-05",
+      "service": "validation",
+      "scenario": "Below minimum order",
+      "expected": 422,
+      "actual": 422,
+      "detail": "BELOW_MIN_ORDER",
+      "result": "PASS"
+    },
+    {
+      "id": "V-06",
+      "service": "validation",
+      "scenario": "Order total is not a number",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "V-07",
+      "service": "validation",
+      "scenario": "Analyst cannot validate",
+      "expected": 403,
+      "actual": 403,
+      "detail": "FORBIDDEN",
+      "result": "PASS"
+    },
+    {
+      "id": "V-08",
+      "service": "validation",
+      "scenario": "Redeem the code for an order",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-09",
+      "service": "validation",
+      "scenario": "Same order redeemed twice",
+      "expected": 409,
+      "actual": 409,
+      "detail": "DUPLICATE_ORDER",
+      "result": "PASS"
+    },
+    {
+      "id": "V-10",
+      "service": "validation",
+      "scenario": "Redeem without order ID",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "V-11",
+      "service": "validation",
+      "scenario": "Redeem 2nd and 3rd use",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-12",
+      "service": "validation",
+      "scenario": "Usage limit reached (4th use of 3)",
+      "expected": 422,
+      "actual": 422,
+      "detail": "USAGE_LIMIT_REACHED",
+      "result": "PASS"
+    },
+    {
+      "id": "V-13",
+      "service": "validation",
+      "scenario": "List own redemptions",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-14",
+      "service": "validation",
+      "scenario": "Cancel a redemption (use given back)",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "V-15",
+      "service": "validation",
+      "scenario": "Cancel it again",
+      "expected": 409,
+      "actual": 409,
+      "detail": "ALREADY_CANCELLED",
+      "result": "PASS"
+    },
+    {
+      "id": "V-16",
+      "service": "validation",
+      "scenario": "Cancel unknown order",
+      "expected": 404,
+      "actual": 404,
+      "detail": "REDEMPTION_NOT_FOUND",
+      "result": "PASS"
+    },
+    {
+      "id": "C-20",
+      "service": "campaign-code",
+      "scenario": "Delete a used code is refused",
+      "expected": 409,
+      "actual": 409,
+      "detail": "CODE_IN_USE",
+      "result": "PASS"
+    },
+    {
+      "id": "C-21",
+      "service": "campaign-code",
+      "scenario": "Usage limit below uses is refused",
+      "expected": 409,
+      "actual": 409,
+      "detail": "LIMIT_BELOW_USAGE",
+      "result": "PASS"
+    },
+    {
+      "id": "R-01",
+      "service": "reporting",
+      "scenario": "Budget usage per campaign",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-02",
+      "service": "reporting",
+      "scenario": "Refresh alerts: SQS events take the campaign past 80% of its budget",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-03",
+      "service": "reporting",
+      "scenario": "Alerts list contains the 80% alert of this campaign",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-04",
+      "service": "reporting",
+      "scenario": "Acknowledge the alert",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-05",
+      "service": "reporting",
+      "scenario": "Acknowledge it again",
+      "expected": 409,
+      "actual": 409,
+      "detail": "ALREADY_ACKNOWLEDGED",
+      "result": "PASS"
+    },
+    {
+      "id": "R-06",
+      "service": "reporting",
+      "scenario": "Unknown alert",
+      "expected": 404,
+      "actual": 404,
+      "detail": "ALERT_NOT_FOUND",
+      "result": "PASS"
+    },
+    {
+      "id": "R-07",
+      "service": "reporting",
+      "scenario": "Rejection analysis with suspicious flags",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-08",
+      "service": "reporting",
+      "scenario": "Rejection analysis, from after to",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "R-09",
+      "service": "reporting",
+      "scenario": "Export budget summary as CSV (S3)",
+      "expected": 201,
+      "actual": 201,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-10",
+      "service": "reporting",
+      "scenario": "Export with unknown report type",
+      "expected": 400,
+      "actual": 400,
+      "detail": "VALIDATION_ERROR",
+      "result": "PASS"
+    },
+    {
+      "id": "R-11",
+      "service": "reporting",
+      "scenario": "Download the CSV",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-12",
+      "service": "reporting",
+      "scenario": "List exports",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "R-13",
+      "service": "reporting",
+      "scenario": "Cashier cannot read reports",
+      "expected": 403,
+      "actual": 403,
+      "detail": "FORBIDDEN",
+      "result": "PASS"
+    },
+    {
+      "id": "R-14",
+      "service": "reporting",
+      "scenario": "Analyst cannot delete an export",
+      "expected": 403,
+      "actual": 403,
+      "detail": "FORBIDDEN",
+      "result": "PASS"
+    },
+    {
+      "id": "R-15",
+      "service": "reporting",
+      "scenario": "Admin deletes the export",
+      "expected": 204,
+      "actual": 204,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "I-01",
+      "service": "integration",
+      "scenario": "Archive campaign (disables its codes)",
+      "expected": 200,
+      "actual": 200,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "I-02",
+      "service": "integration",
+      "scenario": "Archived campaign cannot come back",
+      "expected": 409,
+      "actual": 409,
+      "detail": "INVALID_STATUS_CHANGE",
+      "result": "PASS"
+    },
+    {
+      "id": "I-03",
+      "service": "integration",
+      "scenario": "Code of archived campaign is refused at checkout",
+      "expected": 422,
+      "actual": 422,
+      "detail": "CODE_DISABLED",
+      "result": "PASS"
+    },
+    {
+      "id": "A-13",
+      "service": "auth",
+      "scenario": "Logout",
+      "expected": 204,
+      "actual": 204,
+      "detail": "",
+      "result": "PASS"
+    },
+    {
+      "id": "A-14",
+      "service": "auth",
+      "scenario": "Old token after logout",
+      "expected": 401,
+      "actual": 401,
+      "detail": "SESSION_EXPIRED",
+      "result": "PASS"
+    }
+  ]
+}
