@@ -24,7 +24,7 @@ function rangeQuery() {
 function percentCell(value) {
   const bar = document.createElement('progress');
   bar.max = 100;
-  bar.value = Math.min(value, 100);
+  bar.value = Math.max(0, Math.min(value, 100));
   bar.className = value >= 100 ? 'over' : value >= 80 ? 'warn' : '';
   const label = document.createElement('span');
   label.textContent = ` ${value}%`;
