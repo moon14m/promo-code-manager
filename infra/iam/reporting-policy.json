@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOtherServicesData",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Scan"],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoSessions",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoCampaigns",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoRedemptions",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoAttempts"
+      ]
+    },
+    {
+      "Sid": "AlertsAndExports",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem", "dynamodb:Scan"],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoAlerts",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoExports"
+      ]
+    },
+    {
+      "Sid": "ReadRedemptionEvents",
+      "Effect": "Allow",
+      "Action": ["sqs:ReceiveMessage", "sqs:DeleteMessage"],
+      "Resource": "arn:aws:sqs:us-east-1:000000000000:promo-redemption-events"
+    },
+    {
+      "Sid": "BudgetAlerts",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:us-east-1:000000000000:promo-budget-alerts"
+    },
+    {
+      "Sid": "ReportFiles",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::promo-reports/*"
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "*"
+    }
+  ]
+}
