@@ -36,7 +36,7 @@ async function acknowledge(alert) {
   const note = window.prompt(`Acknowledge the ${alert.threshold}% alert of "${alert.campaignName}". Note (optional):`, '');
   if (note === null) return;
   try {
-    await apiRequest(`/api/alerts/${encodeURIComponent(alert.alertId)}`, { method: 'PATCH', body: { status: 'acknowledged', note } });
+    await apiRequest(`/api/alerts/${encodeURIComponent(alert.alertId)}`, { method: 'PATCH', body: { status: 'acknowledged', note: note.trim() } });
     showMessage(alertMessage, 'Alert acknowledged.', 'success');
     await loadAlerts();
   } catch (error) {
@@ -126,7 +126,7 @@ async function loadRejections() {
 async function deleteExport(e) {
   if (!window.confirm('Delete this export? The CSV file is removed and cannot be recovered.')) return;
   try {
-    await apiRequest(`/api/reports/exports/${e.exportId}`, { method: 'DELETE' });
+    await apiRequest(`/api/reports/exports/${encodeURIComponent(e.exportId)}`, { method: 'DELETE' });
     showMessage(exportMessage, 'Export deleted.', 'success');
     await loadExports();
   } catch (error) {
