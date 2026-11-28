@@ -34,4 +34,4 @@ API_URL=<api url> npm run test:concurrency
 
 ## Secrets
 
-`backend/.env` is gitignored. Don't commit it.
+`backend/.env` is gitignored.
