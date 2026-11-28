@@ -1,7 +1,7 @@
 
 const FLOCI_API = 'http://7308bca655.execute-api.localhost.floci.io:4566';
 
-const VERCEL_API = 'https://YOUR-API-PROJECT.vercel.app';
+const VERCEL_API = 'https://promo-code-manager-rouge.vercel.app';
 
 const { hostname, port } = window.location;
 let API_ROOT;
