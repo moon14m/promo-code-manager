@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns &amp; Codes | Promo Code Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="brand">Promo Code Manager <span>Campaign &amp; Code Service</span></div>
+    <nav id="main-nav"></nav>
+</header>
+<main class="page">
+    <section class="panel">
+        <h2 id="campaign-form-title">New campaign</h2>
+        <form id="campaign-form" class="grid-form" novalidate>
+            <input type="hidden" id="campaign-id">
+            <div class="field wide">
+                <label for="campaign-name">Name</label>
+                <input id="campaign-name" type="text" maxlength="80" required>
+            </div>
+            <div class="field wide">
+                <label for="campaign-description">Description</label>
+                <input id="campaign-description" type="text" maxlength="300">
+            </div>
+            <div class="field">
+                <label for="campaign-start">Start date</label>
+                <input id="campaign-start" type="date" required>
+            </div>
+            <div class="field">
+                <label for="campaign-end">End date</label>
+                <input id="campaign-end" type="date" required>
+            </div>
+            <div class="field">
+                <label for="campaign-budget">Discount budget</label>
+                <input id="campaign-budget" type="number" min="1" step="0.01" required>
+            </div>
+            <div class="actions">
+                <button type="submit" id="campaign-submit">Create campaign</button>
+                <button type="button" id="campaign-cancel" class="secondary hidden">Cancel edit</button>
+            </div>
+        </form>
+        <p id="campaign-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Campaigns</h2>
+            <form id="campaign-filter" class="inline-form">
+                <select id="campaign-status-filter" aria-label="Status">
+                    <option value="">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="paused">Paused</option>
+                    <option value="archived">Archived</option>
+                </select>
+                <input id="campaign-search" type="search" placeholder="Search by name" aria-label="Search campaigns">
+                <button type="submit" class="small">Search</button>
+            </form>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Dates</th><th>Budget</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="campaign-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>New promo code</h2>
+        <form id="code-form" class="grid-form" novalidate>
+            <fieldset class="field wide mode">
+                <legend>Create</legend>
+                <label><input type="radio" name="code-mode" value="single" checked> One code</label>
+                <label><input type="radio" name="code-mode" value="bulk"> Many random codes</label>
+            </fieldset>
+            <div class="field" id="single-field">
+                <label for="code-value">Code</label>
+                <input id="code-value" type="text" maxlength="20" placeholder="SAVE20">
+            </div>
+            <div class="field hidden bulk-field">
+                <label for="code-prefix">Prefix</label>
+                <input id="code-prefix" type="text" maxlength="8" placeholder="SUMMER">
+            </div>
+            <div class="field hidden bulk-field">
+                <label for="code-count">How many</label>
+                <input id="code-count" type="number" min="1" max="100" value="10">
+            </div>
+            <div class="field wide">
+                <label for="code-campaign">Campaign</label>
+                <select id="code-campaign" required></select>
+            </div>
+            <div class="field">
+                <label for="code-type">Discount type</label>
+                <select id="code-type">
+                    <option value="percentage">Percentage (%)</option>
+                    <option value="fixed">Fixed amount</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="code-discount">Discount value</label>
+                <input id="code-discount" type="number" min="0.01" step="0.01" required>
+            </div>
+            <div class="field" id="max-discount-field">
+                <label for="code-max-discount">Maximum discount (optional)</label>
+                <input id="code-max-discount" type="number" min="0.01" step="0.01">
+            </div>
+            <div class="field">
+                <label for="code-min-order">Minimum order</label>
+                <input id="code-min-order" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="field">
+                <label for="code-max-uses">Usage limit</label>
+                <input id="code-max-uses" type="number" min="1" step="1" required>
+            </div>
+            <div class="field">
+                <label for="code-from">Valid from</label>
+                <input id="code-from" type="date" required>
+            </div>
+            <div class="field">
+                <label for="code-to">Valid to</label>
+                <input id="code-to" type="date" required>
+            </div>
+            <div class="actions">
+                <button type="submit">Create code</button>
+            </div>
+        </form>
+        <p id="code-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Promo codes</h2>
+            <form id="code-filter" class="inline-form">
+                <select id="code-campaign-filter" aria-label="Campaign"></select>
+                <select id="code-status-filter" aria-label="Status">
+                    <option value="">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="disabled">Disabled</option>
+                </select>
+                <input id="code-search" type="search" placeholder="Search code" aria-label="Search codes">
+                <button type="submit" class="small">Search</button>
+            </form>
+        </div>
+        <p id="code-list-message" class="message" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Code</th><th>Campaign</th><th>Discount</th><th>Min order</th><th>Used</th><th>Valid</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="code-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Staff accounts</h2>
+        <form id="user-form" class="grid-form" novalidate>
+            <div class="field">
+                <label for="user-name">Username</label>
+                <input id="user-name" type="text" maxlength="30" autocomplete="off" required>
+            </div>
+            <div class="field">
+                <label for="user-password">Password (8+ characters)</label>
+                <input id="user-password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+                <label for="user-role">Role</label>
+                <select id="user-role">
+                    <option value="cashier">Cashier</option>
+                    <option value="analyst">Analyst</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="actions">
+                <button type="submit">Create account</button>
+            </div>
+        </form>
+        <p id="user-message" class="message" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Username</th><th>Role</th><th>Created</th><th>Created by</th></tr></thead>
+                <tbody id="user-rows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="js/config.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CampaignCodeTables",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem", "dynamodb:Scan"],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoUsers",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoSessions",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoCampaigns",
+        "arn:aws:dynamodb:us-east-1:000000000000:table/PromoCodes"
+      ]
+    },
+    {
+      "Sid": "RuntimeConfig",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-1:000000000000:secret:promo-app/config*"
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "*"
+    }
+  ]
+}
