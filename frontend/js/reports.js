@@ -1,4 +1,4 @@
-// Reporting Service page (analyst, admin): budget alerts, budget forecast, rejection analysis, CSV exports.
+
 const reportSession = requirePage(['analyst', 'admin']);
 
 const rangeForm = document.querySelector('#range-form');
@@ -31,10 +31,6 @@ function percentCell(value) {
   label.textContent = ` ${value}%`;
   return cellWith(bar, label);
 }
-
-// ---------------------------------------------------------------------------
-// Budget alerts: POST /api/alerts/refresh, GET /api/alerts, PATCH /api/alerts/{id}
-// ---------------------------------------------------------------------------
 
 async function acknowledge(alert) {
   const note = window.prompt(`Acknowledge the ${alert.threshold}% alert of "${alert.campaignName}". Note (optional):`, '');
@@ -77,9 +73,6 @@ document.querySelector('#refresh-alerts').addEventListener('click', async () => 
   }
 });
 
-// ---------------------------------------------------------------------------
-// Budget usage and forecast: GET /api/reports/budgets
-// ---------------------------------------------------------------------------
 
 async function loadBudgets() {
   try {
@@ -94,9 +87,6 @@ async function loadBudgets() {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Rejection analysis: GET /api/reports/rejections?from=&to=
-// ---------------------------------------------------------------------------
 
 async function loadRejections() {
   try {
@@ -131,10 +121,6 @@ async function loadRejections() {
     showMessage(document.querySelector('#range-message'), `Could not load the rejection analysis: ${error.message}`, 'error');
   }
 }
-
-// ---------------------------------------------------------------------------
-// CSV exports: POST/GET /api/reports/exports, GET .../download, DELETE (admin)
-// ---------------------------------------------------------------------------
 
 async function deleteExport(e) {
   if (!window.confirm('Delete this export? The CSV file is removed and cannot be recovered.')) return;
